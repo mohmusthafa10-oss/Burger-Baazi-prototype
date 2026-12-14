@@ -9,11 +9,10 @@ export default function Home(){
  return <>
   <section className="hero">
    <div className="hero-grain"/>
-   <div className="hero-kicker"><span className="pulse-dot"/> FRESH OFF THE GRILL <span>EST. FOR BIG CRAVINGS</span></div>
+   <div className="hero-kicker"></div>
    <div className="hero-title"><h1>FULL<br/><i>TUMMY.</i></h1><h1 className="hero-title-right">HAPPY<br/><i>YOU.</i></h1></div>
    <BurgerVisual/>
    <div className="hero-bottom"><p>Big, juicy, unapologetic burgers.<br/>Made for the moments worth biting into.</p><Link href="/menu" className="pill-button">EXPLORE THE MENU <MoveUpRight size={16}/></Link><span className="scroll-note"><ArrowDown size={15}/> SCROLL TO FEED YOUR CRAVING</span></div>
-   <span className="hero-stamp">BAAZI<br/>TIME!</span>
   </section>
   <section className="ticker"><div className="ticker-track">{Array.from({length:4}).map((_,i)=><span key={i}>BIG BITES <b>✳</b> BIG MOODS <b>✳</b> FULL TUMMY <b>✳</b> HAPPY YOU <b>✳</b></span>)}</div></section>
   <section className="section-pad picks-section">
