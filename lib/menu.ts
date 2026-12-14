@@ -1,4 +1,4 @@
-export type MenuProduct={slug:string;name:string;description:string;ingredients:string[];variants:{type:"Chicken"|"Beef";price:number}[];tag:string};
+export type MenuProduct={slug:string;name:string;description:string;ingredients:string[];variants:{type:"Chicken"|"Beef";price:number}[];tag:string;image?:string};
 const rows=[
 ["Baazis Burger","Single patty, lettuce, cheese slice, caramelized onion, jerkins, butter toasted bun.",["Single patty","Lettuce","Cheese slice","Caramelized onion","Jerkins","Butter toasted bun"],99,149],
 ["Spicy Burger","Single patty, lettuce, cheese slice, caramelized onion, jerkins, spicy chutney, red paprika, butter toasted bun.",["Single patty","Lettuce","Cheese slice","Caramelized onion","Jerkins","Spicy chutney","Red paprika","Butter toasted bun"],109,159],
@@ -10,6 +10,5 @@ const rows=[
 ["Cheesy Baazi","Double patty, double cheese slice, caramelized onion, red paprika, butter toasted bun.",["Double patty","Double cheese slice","Caramelized onion","Red paprika","Butter toasted bun"],179,229],
 ["Special Big Boy","Double patty, fried egg, lettuce, double cheese slice, caramelized onion, red paprika, jerkins, butter toasted bun.",["Double patty","Fried egg","Lettuce","Double cheese slice","Caramelized onion","Red paprika","Jerkins","Butter toasted bun"],199,249],
 ["Baazis Triple Dhamaaka","Triple patty, lettuce, double cheese slice, caramelized onion, red paprika, jerkins, butter toasted bun.",["Triple patty","Lettuce","Double cheese slice","Caramelized onion","Red paprika","Jerkins","Butter toasted bun"],259,309],
-["Baazis Hangover","Triple patty, mushroom, sweet corn, fried egg, lettuce, double cheese slice, caramelized onion, red paprika, jerkins, butter toasted bun.",["Triple patty","Mushroom","Sweet corn","Fried egg","Lettuce","Double cheese slice","Caramelized onion","Red paprika","Jerkins","Butter toasted bun"],289,339]
-];
+["Baazis Hangover","Triple patty, mushroom, sweet corn, fried egg, lettuce, double cheese slice, caramelized onion, red paprika, jerkins, butter toasted bun.",["Triple patty","Mushroom","Sweet corn","Fried egg","Lettuce","Double cheese slice","Caramelized onion","Red paprika","Jerkins","Butter toasted bun"],289,339]];
 export const menuItems:MenuProduct[]=rows.map(([name,description,ingredients,chicken,beef])=>({slug:String(name).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-$/,""),name:String(name),description:String(description),ingredients:ingredients as string[],variants:[{type:"Chicken",price:Number(chicken)},...(beef===null?[]:[{type:"Beef" as const,price:Number(beef)}])],tag:"BURGER BAAZI"}));
