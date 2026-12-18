@@ -3,24 +3,42 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { ArrowUpRight, Menu as MenuIcon, X } from 'lucide-react';
+import { ArrowUpRight, Clock3, MapPin, Menu as MenuIcon, X } from 'lucide-react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from '@studio-freight/lenis';
-const links = [{href:'/',label:'Home'},{href:'/menu',label:'Menu'},{href:'/ingredients',label:'Ingredients'},{href:'/story',label:'Our story'}];
+const links = [{href:'/',label:'Home'},{href:'/menu',label:'Menu'},{href:'/story',label:'Our story'}];
+const burgerBaaziMapsUrl = 'https://www.google.com/maps/place/Burger+baazi/@8.5475292,76.874813,17z/data=!4m7!3m6!1s0x3b05bf004a3a7fe9:0xefc8cc2986396305!8m2!3d8.5475292!4d76.8773879!10e9!16s%2Fg%2F11zz5ykx7z?entry=ttu&g_ep=EgoyMDI2MTIxMy4wIKXMDSoASAFQAw%3D%3D';
 export default function SiteShell({children}:{children:React.ReactNode}) {
- const [loading,setLoading]=useState(true),[open,setOpen]=useState(false); const path=usePathname();
- useEffect(()=>{ gsap.registerPlugin(ScrollTrigger); const timer=setTimeout(()=>setLoading(false),1250); const lenis=new Lenis({duration:1.15,smoothWheel:true,lerp:0.085}); lenis.on('scroll',ScrollTrigger.update); const tick=(time:number)=>lenis.raf(time*1000); gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0); return ()=>{clearTimeout(timer);gsap.ticker.remove(tick);lenis.destroy()}; },[]);
+ const [open,setOpen]=useState(false); const path=usePathname();
+ useEffect(()=>{ gsap.registerPlugin(ScrollTrigger); const lenis=new Lenis({duration:1.15,smoothWheel:true,lerp:0.085}); lenis.on('scroll',ScrollTrigger.update); const tick=(time:number)=>lenis.raf(time*1000); gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0); return ()=>{gsap.ticker.remove(tick);lenis.destroy()}; },[]);
  useEffect(()=>{ setOpen(false); window.scrollTo({top:0,behavior:'instant'}); },[path]);
  return <>
-  <div className={`preloader ${loading?'is-visible':'is-gone'}`} aria-hidden={!loading}><div className="loader-mark"><Image src="/images/burger-baazi-logo.webp" alt="Burger Baazi" width={64} height={64}/></div><div className="loader-track"><span/></div><p>GETTING THE GOOD STUFF READY</p></div>
-  <header className="site-header"><Link href="/" className="brand" aria-label="Burger Baazi home"><Image src="/images/burger-baazi-logo.webp" alt="Burger Baazi logo" width={52} height={52}/><span>BURGER<br/>BAAZI</span></Link>
+  <header className="site-header"><Link href="/" className="brand" aria-label="Burger Baazi home"><Image src="/images/burger-baazi-logo.png" alt="Burger Baazi logo" width={52} height={52}/><span>BURGER<br/>BAAZI</span></Link>
    <nav className="desktop-nav">{links.map(l=><Link key={l.href} href={l.href} className={path===l.href?'active':''}>{l.label}</Link>)}</nav>
-   <Link href="/menu" className="header-cta">GET YOUR BAazi <ArrowUpRight size={16}/></Link>
+   <Link href="/menu" className="header-cta">GET YOUR BAAZI <ArrowUpRight size={16}/></Link>
    <button className="mobile-toggle" onClick={()=>setOpen(!open)} aria-label="Toggle navigation">{open?<X/>:<MenuIcon/>}</button>
   </header>
   {open&&<nav className="mobile-nav">{links.map(l=><Link key={l.href} href={l.href}>{l.label}</Link>)}</nav>}
   <main key={path} className="page-transition">{children}</main>
-  <footer className="footer"><div className="footer-top"><div><span className="eyebrow">THE BAazi CLUB</span><h2>GOOD FOOD.<br/><em>GOOD MOOD.</em></h2></div><Link href="/menu" className="round-link">LET'S EAT <ArrowUpRight/></Link></div><div className="footer-bottom"><span>© {new Date().getFullYear()} BURGER BAAZI</span><span>FULL TUMMY. HAPPY YOU.</span><a href="https://www.google.com/maps/search/?api=1&query=Burger+Baazi" target="_blank" rel="noreferrer">FIND YOUR BAazi ↗</a></div></footer>
+  <footer className="footer">
+   <div className="footer-head">
+    <div className="footer-headline"><span className="eyebrow">THE BAAZI CLUB</span><h2>GOOD FOOD.<br/>GOOD <em>MOOD.</em></h2></div>
+    <Image className="footer-mark" src="/images/burger-baazi-logo.png" alt="Burger Baazi" width={190} height={150}/>
+   </div>
+   <div className="footer-lower">
+    <div className="footer-info">
+     <p className="footer-hours">See current opening hours on Google Maps</p>
+     <div className="footer-actions"><Link href="/menu" className="footer-button footer-button-primary">EXPLORE THE MENU <ArrowUpRight size={17}/></Link><a href={burgerBaaziMapsUrl} target="_blank" rel="noreferrer" className="footer-button footer-button-outline">FIND US ON MAPS <ArrowUpRight size={17}/></a></div>
+     <nav className="footer-links" aria-label="Footer navigation"><Link href="/menu">Menu</Link><Link href="/story">Our story</Link></nav>
+     <div className="footer-bottom"><span>© {new Date().getFullYear()} BURGER BAAZI</span><b>•</b><span>FULL TUMMY. HAPPY YOU.</span></div>
+    </div>
+    <a className="footer-contact-card" href={burgerBaaziMapsUrl} target="_blank" rel="noreferrer" aria-label="Open Burger Baazi location and hours on Google Maps">
+     <span className="footer-contact-row"><MapPin size={21}/><span>Burger Baazi<br/>Kulathoor, Thiruvananthapuram</span></span>
+     <span className="footer-contact-row"><Clock3 size={21}/><span>View current hours</span></span>
+     <span className="footer-contact-row"><ArrowUpRight size={21}/><span>Open in Google Maps</span></span>
+    </a>
+   </div>
+  </footer>
  </>;
 }
