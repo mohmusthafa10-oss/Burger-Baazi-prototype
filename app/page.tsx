@@ -14,11 +14,12 @@ export default function Home(){
  return <>
   <section className="hero">
    <div className="hero-copy">
+    <div className="hero-kicker"><span className="pulse-dot"/> FRESH OFF THE GRILL <span>EST. FOR BIG CRAVINGS</span></div>
     <h1><span>FULL TUMMY</span><span>HAPPY <i>YOU</i></span></h1>
     <p>Big, juicy, unapologetic burgers.<br/>Made for the moments worth biting into.</p>
     <Link href="/menu" className="pill-button">EXPLORE THE MENU <MoveUpRight size={16}/></Link>
    </div>
-   <div className="hero-art"><span className="hero-art-word">BURGER<br/>BAAZI</span><BurgerVisual/></div>
+   <div className="hero-art"><span className="hero-art-word">BURGER<br/>BAAZI</span><BurgerVisual/><span className="hero-stamp">BAAZI<br/>TIME!</span></div>
   </section>
   <section className="section-pad picks-section">
    <div className="section-heading"><Reveal><span className="eyebrow">THE LINE-UP</span><h2>MEET YOUR<br/><em>NEW OBSESSION.</em></h2></Reveal><Reveal><p>Not just a burger. Your next<br/>“one more bite” situation.</p><Link href="/menu" className="text-link">SEE THE WHOLE MENU <ArrowUpRight size={16}/></Link></Reveal></div>
