@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight, MoveUpRight } from 'lucide-react';
-import BurgerVisual from '@/components/BurgerVisual';
+import BurgerCinemaHero from '@/components/BurgerCinemaHero';
 import Reveal from '@/components/Reveal';
 import StackedProducts from '@/components/StackedProducts';
 
@@ -12,15 +12,8 @@ const burgerReviews = [
 
 export default function Home(){
  return <>
-  <section className="hero">
-   <div className="hero-copy">
-    <h1><span>FULL TUMMY</span><span>HAPPY <i>YOU</i></span></h1>
-    <p>Big, juicy, unapologetic burgers.<br/>Made for the moments worth biting into.</p>
-    <Link href="/menu" className="pill-button">EXPLORE THE MENU <MoveUpRight size={16}/></Link>
-   </div>
-   <div className="hero-art"><span className="hero-art-word">BURGER<br/>BAAZI</span><BurgerVisual/></div>
-  </section>
-  <section className="section-pad picks-section">
+  <BurgerCinemaHero />
+  <section className="section-pad picks-section bb-cream-section">
    <div className="section-heading"><Reveal><span className="eyebrow">THE LINE-UP</span><h2>MEET YOUR<br/><em>NEW OBSESSION.</em></h2></Reveal><Reveal><p>Not just a burger. Your next<br/>“one more bite” situation.</p><Link href="/menu" className="text-link">SEE THE WHOLE MENU <ArrowUpRight size={16}/></Link></Reveal></div>
    <StackedProducts/>
   </section>

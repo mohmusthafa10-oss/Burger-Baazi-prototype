@@ -10,11 +10,11 @@ import Lenis from '@studio-freight/lenis';
 const links = [{href:'/',label:'Home'},{href:'/menu',label:'Menu'},{href:'/story',label:'Our story'}];
 const burgerBaaziMapsUrl = 'https://www.google.com/maps/place/Burger+baazi/@8.5475292,76.874813,17z/data=!4m7!3m6!1s0x3b05bf004a3a7fe9:0xefc8cc2986396305!8m2!3d8.5475292!4d76.8773879!10e9!16s%2Fg%2F11zz5ykx7z?entry=ttu&g_ep=EgoyMDI2MTIxMy4wIKXMDSoASAFQAw%3D%3D';
 export default function SiteShell({children}:{children:React.ReactNode}) {
- const [open,setOpen]=useState(false); const path=usePathname();
- useEffect(()=>{ gsap.registerPlugin(ScrollTrigger); const lenis=new Lenis({duration:1.15,smoothWheel:true,lerp:0.085}); lenis.on('scroll',ScrollTrigger.update); const tick=(time:number)=>lenis.raf(time*1000); gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0); return ()=>{gsap.ticker.remove(tick);lenis.destroy()}; },[]);
+ const [open,setOpen]=useState(false); const [hidden,setHidden]=useState(false); const path=usePathname();
+ useEffect(()=>{ gsap.registerPlugin(ScrollTrigger); const lenis=new Lenis({duration:1.15,smoothWheel:true,lerp:0.085}); let lastY=0; lenis.on('scroll',(e: { scroll: number })=>{ ScrollTrigger.update(); const y=e.scroll; if(y>80 && y>lastY+4){ setHidden(true); } else if(y<lastY-4 || y<=80){ setHidden(false); } lastY=y; }); const tick=(time:number)=>lenis.raf(time*1000); gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0); return ()=>{gsap.ticker.remove(tick);lenis.destroy()}; },[]);
  useEffect(()=>{ setOpen(false); window.scrollTo({top:0,behavior:'instant'}); },[path]);
  return <>
-  <header className="site-header"><Link href="/" className="brand" aria-label="Burger Baazi home"><Image src="/images/burger-baazi-logo.png" alt="Burger Baazi logo" width={52} height={52}/><span>BURGER<br/>BAAZI</span></Link>
+  <header className={`site-header bb-pill-header${hidden ? ' is-hidden' : ''}`}><Link href="/" className="brand" aria-label="Burger Baazi home"><Image src="/images/burger-baazi-logo.png" alt="Burger Baazi logo" width={40} height={40}/></Link>
    <nav className="desktop-nav">{links.map(l=><Link key={l.href} href={l.href} className={path===l.href?'active':''}>{l.label}</Link>)}</nav>
    <Link href="/menu" className="header-cta">GET YOUR BAAZI <ArrowUpRight size={16}/></Link>
    <button className="mobile-toggle" onClick={()=>setOpen(!open)} aria-label="Toggle navigation">{open?<X/>:<MenuIcon/>}</button>
