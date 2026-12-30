@@ -123,7 +123,7 @@ export default function StackedProducts() {
             <span>
               BAAZI
               <br />
-              BITE.
+              BITE
             </span>
           </div>
         </article>
