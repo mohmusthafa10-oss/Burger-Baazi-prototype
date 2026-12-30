@@ -14,14 +14,16 @@ export default function SiteShell({children}:{children:React.ReactNode}) {
  useEffect(()=>{ gsap.registerPlugin(ScrollTrigger); const lenis=new Lenis({duration:1.15,smoothWheel:true,lerp:0.085}); let lastY=0; lenis.on('scroll',(e: { scroll: number })=>{ ScrollTrigger.update(); const y=e.scroll; setScrolled(y>48); if(y>100 && y>lastY+4){ setHidden(true); } else if(y<lastY-4 || y<=100){ setHidden(false); } lastY=y; }); const tick=(time:number)=>lenis.raf(time*1000); gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0); return ()=>{gsap.ticker.remove(tick);lenis.destroy()}; },[]);
  useEffect(()=>{ setOpen(false); window.scrollTo({top:0,behavior:'instant'}); },[path]);
  return <>
-  <header className={`site-header bb-pill-header${hidden ? ' is-hidden' : ''}${scrolled ? ' is-scrolled' : ''}`}><Link href="/" className="brand" aria-label="Burger Baazi home"><Image src="/images/burger-baazi-logo.png" alt="Burger Baazi logo" width={40} height={40}/></Link>
-   <nav className="desktop-nav">{links.map(l=><Link key={l.href} href={l.href} className={path===l.href?'active':''}>{l.label}</Link>)}</nav>
-   <Link href="/menu" className="header-cta">GET YOUR BAAZI <ArrowUpRight size={16}/></Link>
-   <button className="mobile-toggle" onClick={()=>setOpen(!open)} aria-label="Toggle navigation">{open?<X/>:<MenuIcon/>}</button>
-  </header>
-  {open&&<nav className="mobile-nav">{links.map(l=><Link key={l.href} href={l.href}>{l.label}</Link>)}</nav>}
-  <main key={path} className="page-transition">{children}</main>
-  <footer className="footer">
+  {!path.startsWith('/admin') && <>
+   <header className={`site-header bb-pill-header${hidden ? ' is-hidden' : ''}${scrolled ? ' is-scrolled' : ''}`}><Link href="/" className="brand" aria-label="Burger Baazi home"><Image src="/images/burger-baazi-logo.png" alt="Burger Baazi logo" width={40} height={40}/></Link>
+    <nav className="desktop-nav">{links.map(l=><Link key={l.href} href={l.href} className={path===l.href?'active':''}>{l.label}</Link>)}</nav>
+    <Link href="/menu" className="header-cta">GET YOUR BAAZI <ArrowUpRight size={16}/></Link>
+    <button className="mobile-toggle" onClick={()=>setOpen(!open)} aria-label="Toggle navigation">{open?<X/>:<MenuIcon/>}</button>
+   </header>
+   {open&&<nav className="mobile-nav">{links.map(l=><Link key={l.href} href={l.href}>{l.label}</Link>)}</nav>}
+  </>}
+  <main key={path} className={path.startsWith('/admin') ? undefined : 'page-transition'}>{children}</main>
+  {!path.startsWith('/admin') && <footer className="footer">
    <div className="footer-head">
     <div className="footer-headline"><span className="eyebrow">THE BAAZI CLUB</span><h2>GOOD FOOD<br/>GOOD <em>MOOD</em></h2></div>
     <Image className="footer-mark" src="/images/burger-baazi-logo.png" alt="Burger Baazi" width={190} height={150}/>
@@ -39,6 +41,6 @@ export default function SiteShell({children}:{children:React.ReactNode}) {
      <span className="footer-contact-row"><ArrowUpRight size={21}/><span>Open in Google Maps</span></span>
     </a>
    </div>
-  </footer>
+  </footer>}
  </>;
 }
