@@ -762,6 +762,7 @@ body:has(.bb-pill-header) .site-header.bb-pill-header.is-hidden {
 }
 
 /* z-20: Foreground hero burger cutout + matte cream ceramic plate */
+/* Initial transform matches scroll p=0 so first SSR paint never jumps or overlaps text */
 .bc-media-layer {
   position: absolute;
   inset: 0;
@@ -769,6 +770,7 @@ body:has(.bb-pill-header) .site-header.bb-pill-header.is-hidden {
   place-items: center;
   z-index: 20;
   pointer-events: none;
+  transform: translate3d(21vw, 2.5vh, 0) scale(0.98) rotate(-1deg);
   will-change: transform;
 }
 
@@ -891,6 +893,20 @@ body:has(.bb-pill-header) .site-header.bb-pill-header.is-hidden {
   display: flex;
   align-items: center;
   padding: 100px 6vw 60px;
+  pointer-events: none;
+}
+
+/* Explicit initial visibility so Scenes 2 & 3 never flash on top of Scene 1 on first load */
+.bc-scene1 {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.bc-scene2,
+.bc-scene3 {
+  opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 
@@ -1293,6 +1309,9 @@ body:has(.bb-pill-header) .site-header.bb-pill-header.is-hidden {
   .bc-burger-inner {
     width: min(82vw, 420px);
   }
+  .bc-media-layer {
+    transform: translate3d(0, 19vh, 0) scale(0.94);
+  }
   .bc-bg-overlay {
     background: linear-gradient(
       180deg,
@@ -1505,19 +1524,24 @@ body:has(.bb-pill-header) .site-header.bb-pill-header.is-hidden {
 }
 
 .admin-logo-pill {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: #FFFFFF;
-  display: grid;
-  place-items: center;
-  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
 }
 
 .admin-logo-pill img {
-  width: 32px;
-  height: 32px;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+  display: block;
 }
 
 .admin-topbar-brand strong {
