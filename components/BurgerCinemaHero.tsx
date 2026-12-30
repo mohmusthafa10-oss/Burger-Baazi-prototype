@@ -24,7 +24,7 @@ const POLAROIDS = {
   },
   cheese: {
     label: 'CHEESE PLEASE',
-    src: 'https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=900&q=85',
+    src: '/images/istockphoto-1398630614-612x612.webp',
     alt: 'Cheese Please classic cheeseburger with melted cheese',
   },
   crunch: {
